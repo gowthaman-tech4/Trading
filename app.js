@@ -394,18 +394,26 @@ function applyBackendState(data) {
   const targetVal = s.overall_profit_target;
 
   const slEl = document.getElementById('metric-stop-loss');
+  const slSub = document.getElementById('metric-stop-sub');
   if (slEl) slEl.innerText = stopVal != null ? fmtSignedMoney(stopVal) : '—';
+  if (slSub) slSub.innerText = phase === 'ironfly' ? 'Protected floor' : '50% credit stop';
 
   const tpEl = document.getElementById('metric-take-profit');
+  const tpSub = document.getElementById('metric-take-sub');
   if (tpEl) tpEl.innerText = targetVal != null ? fmtSignedMoney(targetVal) : '—';
+  if (tpSub) tpSub.innerText = '30% overall target';
 
-  const rrEl = document.getElementById('metric-reward-risk');
-  if (rrEl) {
-    if (maxProfit != null && maxLoss != null && Math.abs(maxLoss) > 0) {
-      rrEl.innerText = (maxProfit / Math.abs(maxLoss)).toFixed(2);
-    } else {
-      rrEl.innerText = '—';
-    }
+  const bookedVal = (phase === 'closed' && s.final != null)
+    ? Number(s.final)
+    : Number(data.booked_strangle_profit || 0);
+  const bpEl = document.getElementById('metric-booked-profit');
+  const bpSub = document.getElementById('metric-booked-sub');
+  if (bpEl) {
+    bpEl.innerText = fmtSignedMoney(bookedVal);
+    bpEl.className = `text-2xl font-bold mono ${bookedVal >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+  }
+  if (bpSub) {
+    bpSub.innerText = phase === 'closed' ? 'Final realised P&L' : (phase === 'ironfly' ? 'Booked Strangle (SGL)' : 'Realised so far');
   }
 
   // Strategy Ribbon
