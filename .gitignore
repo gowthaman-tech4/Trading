@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.env
+
+# Runtime bot state, logs, trade archives, replay data, and local push config
+DelexCryptOS_*_state.json
+DelexCryptOS_*_log.json
+DelexCryptOS_*_log.txt
+DelexCryptOS_*_Trades.xlsx
+DelexCryptOS_ReplayData/
+DelexCryptOSBot_push_config.json
